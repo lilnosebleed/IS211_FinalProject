@@ -1,0 +1,48 @@
+
+<!doctype html>
+<html>
+
+<head>
+    <title>Silk Road Journeys Blog</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; max-width: 750px; margin: 30px auto;">
+    <h1>Silk Road Journeys - Travel Blog</h1>
+
+    {% if session.get('username') %}
+    <p>Logged in as <strong>{{ session['username'] }}</strong> |
+        <a href="{{ url_for('new_post') }}">Write Post</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </p>
+    {% else %}
+    <p><a href="{{ url_for('login') }}">Contributor Login</a></p>
+    {% endif %}
+
+    <form method="get" action="{{ url_for('home') }}">
+        <label>Filter by region:</label>
+        <select name="region">
+            <option value="">All</option>
+            {% for r in regions %}
+            <option value="{{ r }}" {% if r==selected_region %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+    <hr>
+
+    {% for post in posts %}
+    <div style="margin-bottom: 24px; padding: 12px; border: 1px solid #ccc;">
+        <h2>{{ post['title'] }}</h2>
+        <p><small>{{ post['region'] }} | By {{ post['author'] }} | {{ post['created_at'] }}</small></p>
+        <p>{{ post['content'] }}</p>
+        {% if session.get('username') == post['author'] %}
+        <a href="{{ url_for('delete_post', post_id=post['id']) }}">Delete</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No blog posts yet.</p>
+    {% endfor %}
+</body>
+
+</html>
+"""

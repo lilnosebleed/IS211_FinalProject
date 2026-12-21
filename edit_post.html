@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Edit Post</title>
+</head>
+
+<body style='font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto;'>
+    <h2>Edit Travel Post</h2>
+    <form method='post'>
+        <p>Title:<br>
+            <input type='text' name='title' value='{{ post["title"] }}' style='width: 100%;' required>
+        </p>
+        <p>Region:<br>
+            <select name='region'>
+                {% for r in regions %}
+                <option value='{{ r }}' {% if r==post['region'] %}selected{% endif %}>{{ r }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>Story:<br>
+            <textarea name='content' rows='6' style='width: 100%;' required>{{ post['content'] }}</textarea>
+        </p>
+        <button type='submit'>Save Changes</button>
+    </form>
+    <p><a href='{{ url_for("dashboard") }}'>Back to Dashboard</a></p>
+</body>
+
+</html>

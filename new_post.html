@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>New Post</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto;">
+    <h2>Write a New Travel Post</h2>
+    <form method="post">
+        <p>Title:<br><input type="text" name="title" style="width: 100%;" required></p>
+        <p>Region:<br>
+            <select name="region">
+                {% for r in regions %}
+                <option value="{{ r }}">{{ r }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>Story:<br><textarea name="content" rows="6" style="width: 100%;" required></textarea></p>
+        <button type="submit">Publish</button>
+    </form>
+    <p><a href="{{ url_for('dashboard') }}">Back to Blog</a></p>
+</body>
+
+</html>
