@@ -13,6 +13,7 @@ def get_db():
 
 
 def init_db():
+"""creates tables if missing and seeds a default admin user on first run."""
     with get_db() as conn:
         with open("psuedodatabase_schema.sql", "r") as f:
             conn.executescript(f.read())
@@ -27,6 +28,7 @@ def init_db():
 REGIONS = ["Samarkand", "Bukhara", "Khorezm", "Tashkent", "Ferghana"]
 
 @app.route("/")
+"""renders posts in reverse chronological order and optionally filtered by region."""
 def home():
     selected_region = request.args.get("region", "")
     with get_db() as conn:
@@ -48,6 +50,7 @@ def home():
 
 
 @app.route("/login", methods=["GET", "POST"])
+"""verifies credentials against users and redirects to /dashboard."""
 def login():
     error = None
     if request.method == "POST":
@@ -66,12 +69,14 @@ def login():
 
 
 @app.route("/logout")
+"""clears the active session and returns to /."""
 def logout():
     session.clear()
     return redirect(url_for("home"))
 
 
 @app.route("/dashboard")
+"""lists only the signed in user's posts for editing or deletion."""
 def dashboard():
     if "username" not in session:
         return redirect(url_for("login"))
@@ -84,6 +89,7 @@ def dashboard():
 
 
 @app.route("/post/new", methods=["GET", "POST"])
+"""creates a new travel post owned by session[username]."""
 def new_post():
     if "username" not in session:
         return redirect(url_for("login"))
@@ -104,6 +110,7 @@ def new_post():
 
 
 @app.route("/post/edit/<int:post_id>", methods=["GET", "POST"])
+"""updates an existing post if it belongs to the logged in user."""
 def edit_post(post_id):
     if "username" not in session:
         return redirect(url_for("login"))
@@ -132,6 +139,7 @@ def edit_post(post_id):
 
 
 @app.route("/post/delete/<int:post_id>")
+"""deletes a post owned by a logged in user"""
 def delete_post(post_id):
     if "username" not in session:
         return redirect(url_for("login"))
